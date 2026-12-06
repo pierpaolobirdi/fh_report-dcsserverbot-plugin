@@ -61,6 +61,19 @@ def test_a_map_change_closes_the_campaign_with_its_last_table_and_opens_the_next
     assert new["open"] and new["file"] == "FootHold_CA_v0.3.lua" and new["map"] == "Caucasus"
 
 
+def test_the_next_mission_loaded_before_its_save_keeps_the_old_map(tmp_path, monkeypatch):
+    # Seen live: the new mission (Caucasus) was already loaded while the old save (Persian Gulf) was still
+    # the current one; the ending session must keep its own map.
+    g = _Hist(tmp_path, monkeypatch)
+    g.cycle(0, _pts(), map_name="PersianGulf")
+    g.cycle(5, _pts(2), map_name="Caucasus")                        # same save, next mission already up
+    g.pool.mission_start = T0 + timedelta(minutes=6)
+    g.cycle(10, {}, name="FootHold_CA_v0.3.lua", map_name="Caucasus")
+    old, new = g.history()
+    assert old["map"] == "PersianGulf" and not old["open"] and old["total"] == 12000
+    assert new["map"] == "Caucasus" and new["open"]
+
+
 def test_coming_back_to_a_map_without_losing_points_reopens_its_entry(tmp_path, monkeypatch):
     g = _Hist(tmp_path, monkeypatch)
     g.cycle(0, _pts())

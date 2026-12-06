@@ -45,7 +45,7 @@ log = logging.getLogger(__name__)
 # for those installations to be able to update straight to it. Nothing in the code uses it (a
 # test keeps it equal to PLUGIN_RELEASE). It can only go once no installation older than 14.6.1
 # is expected to use /fh_report upgrade.
-FH_REPORT_RELEASE = "14.9.0"
+FH_REPORT_RELEASE = "14.9.1"
 
 # ── Rank thresholds from Foothold engine (zoneCommander.lua) ─────────────────
 RANK_THRESHOLDS = [0, 3000, 5000, 8000, 12000, 16000, 22000, 30000, 45000, 65000,
@@ -805,7 +805,9 @@ def campaign_history_update(hist: dict, *, file: str, session: str, kind: str, n
                    "players": {}, "total": 0}
             campaigns.append(cur)
         structural = True
-    if map_name:
+    if map_name and not cur.get("map"):
+        # Set once: a session never changes map. The next mission can already be loaded while the old
+        # save is still the current one, and its map must not be given to the session that is ending.
         cur["map"] = map_name
     if table and not pending and cur.get("players") != table:
         cur["players"], cur["total"], dirty = table, _campaign_total(table), True
