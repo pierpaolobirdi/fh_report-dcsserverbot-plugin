@@ -25,6 +25,12 @@ def test_node_listing_reads_dcssb_tuple_and_older_plain_lists():
     assert commands._node_listing(["a.lua", "b.lua"]) == (["a.lua", "b.lua"], False)
 
 
+def test_node_listing_reads_the_json_list_a_remote_node_returns():
+    # Over RPC the (directory, paths) tuple arrives as a list (seen in a real dcssb log).
+    listing = ["C:/Users/x/instance31/missions", ["C:/Users/x/instance31/missions/Saves"]]
+    assert commands._node_listing(listing) == (["Saves"], True)
+
+
 def _touch(path, mtime):
     path.write_text("x")
     os.utime(path, (mtime, mtime))
@@ -196,6 +202,19 @@ def test_remote_node_gets_its_fhc_folder_and_files_created_there(tmp_path):
     assert "/agent/Saves/.fhc" in node.folders
     assert "/agent/Saves/.fhc/fhr_daily_snapshot.json" in node.files
     assert not os.path.exists("/agent")                                          # nothing leaked onto this machine
+
+
+class _JsonRemoteNode(RemoteNode):
+    """list_directory as it arrives through DCSSB's RPC: a list, not a tuple."""
+    async def list_directory(self, *a, **kw):
+        return list(await super().list_directory(*a, **kw))
+
+
+def test_remote_node_with_json_listing_gets_its_fhc_folder(tmp_path):
+    node = _JsonRemoteNode({"/agent/Saves"}, dict(_remote().files))
+    _remote_cycle(tmp_path, node)
+    assert "/agent/Saves/.fhc" in node.folders
+    assert "/agent/Saves/.fhc/fhr_daily_snapshot.json" in node.files
 
 
 def test_remote_node_missing_saves_folder_creates_nothing(tmp_path):
