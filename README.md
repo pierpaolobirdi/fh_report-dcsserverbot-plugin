@@ -326,7 +326,7 @@ Similar cards showing combat stats for the current session or the current day, s
 ·　🔸 5 Msn · 3 Ach · 5 Air · 4 SAM · 27 Ground · 1 Death
 ```
 
-Shows up to 7 fields, in priority order: missions completed (any stat key containing the word "mission", abbreviated `Msn`), achievements unlocked (`Ach`), air/helo kills, SAM kills, ground/structure/infantry kills, ship kills, pilot rescues (`Resc`), refuels, deaths. Lowest-priority fields are dropped first if there are more than 7 with data. Deaths is always shown if greater than zero. Values of zero are omitted; if everything is zero the card is not shown.
+Shows up to 7 fields, in priority order: missions completed (`Msn`: every mission objective, including map-specific ones and the CTLD logistics a pilot is paid for — zone upgrades, zone supply deliveries, warehouse and special deliveries, upgrade transfers; kills, deaths, captures, zone captures, rescues, refuels and counters are not missions), achievements unlocked (`Ach`), air/helo kills, SAM kills, ground/structure/infantry kills, ship kills, pilot rescues (`Resc`), refuels, deaths. Lowest-priority fields are dropped first if there are more than 7 with data. Deaths is always shown if greater than zero. Values of zero are omitted; if everything is zero the card is not shown.
 
 The daily card uses the same daily reset mechanism as daily leaderboard points (see `daily_reset_hour` above). Icons are configurable independently via `session_card_icon` and `daily_card_icon` (default: 🔸 for both).
 

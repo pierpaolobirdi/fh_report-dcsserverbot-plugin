@@ -45,7 +45,7 @@ log = logging.getLogger(__name__)
 # for those installations to be able to update straight to it. Nothing in the code uses it (a
 # test keeps it equal to PLUGIN_RELEASE). It can only go once no installation older than 14.6.1
 # is expected to use /fh_report upgrade.
-FH_REPORT_RELEASE = "14.9.1"
+FH_REPORT_RELEASE = "14.9.2"
 
 # ── Rank thresholds from Foothold engine (zoneCommander.lua) ─────────────────
 RANK_THRESHOLDS = [0, 3000, 5000, 8000, 12000, 16000, 22000, 30000, 45000, 65000,
@@ -2134,13 +2134,15 @@ def _build_pilot_card(career: dict, icon: str = "🔸", bnb: int = 0) -> str | N
     return f"·　{icon} " + " · ".join(parts)
 
 
-# Non-mission playerStats keys from zoneCommander.lua (stat labels, kill
-# categories, Refueling, Zone supply delivery). Any other key counts as a
-# mission objective — including map-specific ones like "Destroy enemy Bridge".
+# Non-mission playerStats keys from zoneCommander.lua (kill categories, deaths,
+# captures, rescues, refuels and counters). Any other key counts as a mission
+# objective — including map-specific ones like "Destroy enemy Bridge" and the
+# CTLD logistics a pilot is paid for (Zone upgrade, Zone supply delivery,
+# Warehouse delivery, Zone upgrade transfer, Special delivery delivered).
 _NON_MISSION_STATS = frozenset({
     "Air", "Helo", "Ground Units", "Ship", "SAM", "Structure", "Infantry",
     "Demolition kill", "Deaths", "Captured by enemy", "Zone capture",
-    "Zone upgrade", "Zone supply delivery", "Pilot Rescue", "Refueling",
+    "Pilot Rescue", "Refueling",
     "Points", "Points spent", "Flight time", "Achievement", "BoB",
 })
 

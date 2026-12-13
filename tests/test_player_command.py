@@ -225,6 +225,16 @@ def test_bob_is_not_mistaken_for_a_mission_objective():
     assert commands._build_session_card({"Air": 1, "BoB": 3}).count("Msn") == 0
 
 
+def test_ctld_logistics_count_as_missions_but_zone_capture_does_not():
+    for key in ("Zone upgrade", "Zone supply delivery", "Zone supply delivery (troops)", "Warehouse delivery",
+                "Zone upgrade transfer", "Special delivery delivered"):
+        assert commands._is_mission_stat(key), key
+    for key in ("Zone capture", "Zone capture (troops)", "Demolition kill", "Pilot Rescue", "Refueling"):
+        assert not commands._is_mission_stat(key), key
+    card = commands._build_session_card({"Zone upgrade": 2, "Zone supply delivery": 1, "Zone capture": 4})
+    assert "3 Msn" in card
+
+
 def test_the_incident_list_is_this_server_and_this_session_only(saves_dir):
     pool, sent = _invoke(saves_dir, A, admin=True)
     sql, args = next((q, a) for q, a in pool.full_queries if "ORDER BY i.time DESC" in q)
