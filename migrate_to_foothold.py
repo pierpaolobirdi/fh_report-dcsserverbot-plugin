@@ -21,6 +21,9 @@ def convert_config(text: str) -> str:
     """fh_report.yaml -> foothold.yaml: drop removed options, rename the commands."""
     names = "|".join(REMOVED_OPTIONS)
     text = re.sub(rf"(?m)^[ \t]*(?:{names})[ \t]*:.*(?:\r?\n|$)", "", text)
+    # their explanation in the header, and the old title of the file
+    text = re.sub(rf"(?m)^#   (?:{names}) .*\n(?:#      .*\n)*", "", text)
+    text = re.sub(r"\A(\ufeff?)# fh_report\.yaml[^\r\n]*", r"\1# foothold.yaml — Foothold report configuration", text)
     return text.replace("/fh_report", "/foothold")
 
 

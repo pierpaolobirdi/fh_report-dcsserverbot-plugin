@@ -63,4 +63,6 @@ def test_the_shipped_configuration_has_no_unknown_option():
     text = m.convert_config((ROOT / "config" / "plugins" / "fh_report.yaml").read_text(encoding="utf-8"))
     schema = (ROOT / "plugins" / "fh_report" / "schemas" / "fh_report_schema.yaml").read_text(encoding="utf-8")
     assert m.unknown_options(text, schema) == []
+    assert "show_new_release" not in text and "show_unranked_pilots - Also" in text
+    assert text.startswith("# foothold.yaml")
     assert m.unknown_options("DCS.a:\n  channel_id: 1\n  nonsense: 2\n", SCHEMA) == ["nonsense"]
