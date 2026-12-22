@@ -57,3 +57,22 @@ Fh_Report now lives in DCSServerBot as the `foothold` plugin; changes go there a
   Only use it when the tests really passed; if one did not, say so before writing it.
 - The owner opens the pull request themselves, step by step; send a Spanish translation of any English text
   given to them.
+
+### How DCSServerBot does things (check before coding there)
+
+Learned from Special K's review of the migration pull request. Before writing anything, look at `core/plugin.py`
+and at how another plugin of the bot solves the same thing, and use that place instead of inventing one.
+
+- One-time work and migrations of files go in `async def install(self) -> bool`: call `super().install()` first,
+  return its result, and reload with `self.locals = self.read_locals()` if the configuration changed. Do not
+  override `read_locals()` for this. Examples: `funkman` and `gamemaster`.
+- `cog_load()` calls `install()` at every start, but `super().install()` returns True only the first time. Work
+  that may have to wait for the user must check its own conditions, not that result.
+- Database changes: `db/tables.sql`, `db/update_v<version>.sql` and `migrate(new_version, conn)`, driven by
+  `__version__` of the plugin.
+- `commands:` in a plugin's yaml renames commands and changes their roles; it is applied in the constructor, so
+  apply it again (`change_commands`) if the configuration is reloaded there.
+- Commit messages: `BUGFIX:`, `ENHANCEMENTS:` or `CHANGES:` on the first line, then a list with `- `.
+- Changes of others arrive daily: fetch `development` before starting and again before pushing.
+- Test against the real core (its `requirements.txt` in a venv, a temporary PostgreSQL), not only with the stubs
+  of `tests/foothold_report_stubs`, and on the owner's bot when something runs at startup.
