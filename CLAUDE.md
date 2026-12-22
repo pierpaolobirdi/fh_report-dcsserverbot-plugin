@@ -45,3 +45,15 @@ Decision of the owner (do it only when the owner publishes 15.x.x; ask first):
 4. Say it in the release notes: anyone coming from a version older than the **first published
    release that carries the bridge line** (the first release published after 14.6.0) must
    update with `install.cmd`, not with `/fh_report upgrade`, which refuses that jump.
+
+## Contributions to DCSServerBot (decisions of the owner)
+
+Fh_Report now lives in DCSServerBot as the `foothold` plugin; changes go there as pull requests against its
+`development` branch, from the owner's fork.
+
+- Ask for the owner's express confirmation before pushing to the fork or preparing a pull request.
+- Commits are authored by the owner alone: no `Co-Authored-By` and no session line.
+- The pull request description ends with exactly: `Tests prepared with AI assistance (Claude), passed.`
+  Only use it when the tests really passed; if one did not, say so before writing it.
+- The owner opens the pull request themselves, step by step; send a Spanish translation of any English text
+  given to them.
