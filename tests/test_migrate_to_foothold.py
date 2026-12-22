@@ -1,6 +1,10 @@
 """migrate_to_foothold.py: from fh_report to the Foothold plugin of DCSServerBot."""
+import importlib.util
 import json
+from importlib.machinery import SourceFileLoader
 from pathlib import Path
+
+import pytest
 
 import migrate_to_foothold as m
 
@@ -66,3 +70,24 @@ def test_the_shipped_configuration_has_no_unknown_option():
     assert "show_new_release" not in text and "show_unranked_pilots - Also" in text
     assert text.startswith("# foothold.yaml")
     assert m.unknown_options("DCS.a:\n  channel_id: 1\n  nonsense: 2\n", SCHEMA) == ["nonsense"]
+
+
+def _gui():
+    pytest.importorskip("tkinter")
+    loader = SourceFileLoader("migrate_gui", str(ROOT / "migrate_to_foothold_gui.pyw"))
+    module = importlib.util.module_from_spec(importlib.util.spec_from_loader("migrate_gui", loader))
+    loader.exec_module(module)
+    return module
+
+
+def test_window_asks_with_the_plan_and_reports_the_result(tmp_path):
+    bot, asked, shown = _bot(tmp_path), [], []
+    assert _gui().run(str(bot), lambda plan: asked.append(plan) or True, lambda t, ok: shown.append((t, ok))) == 0
+    assert "create foothold.yaml" in asked[0] and str(bot) in asked[0]
+    assert shown[0][1] and shown[0][0].startswith("Done.")
+
+
+def test_window_reports_a_folder_that_is_not_a_bot(tmp_path):
+    shown = []
+    assert _gui().run(str(tmp_path), lambda plan: True, lambda t, ok: shown.append((t, ok))) == 1
+    assert not shown[0][1] and "main.yaml not found" in shown[0][0]

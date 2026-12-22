@@ -1,0 +1,49 @@
+# Builds FhReport_to_Foothold.exe (migrate_to_foothold_gui.pyw) on Windows and keeps it as an artifact of the
+# run, to be downloaded and sent to users. No release, no tag, and nothing to do with the configuration editor.
+name: Build migration exe
+
+on:
+  push:
+    branches: [dev]
+    paths:
+      - 'migrate_to_foothold*'
+      - '.github/workflows/build-migration-exe.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build migration exe
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install pyinstaller pytest
+
+      - name: Tests
+        run: python -m pytest -q tests/test_migrate_to_foothold.py
+
+      - name: Build exe
+        run: python -m PyInstaller --noconfirm --clean --onefile --windowed --name FhReport_to_Foothold --paths . migrate_to_foothold_gui.pyw
+
+      - name: Self-test the exe (it must really start)
+        shell: pwsh
+        run: |
+          $report = Join-Path $PWD 'selftest.txt'
+          $p = Start-Process -FilePath (Join-Path $PWD 'dist\FhReport_to_Foothold.exe') -ArgumentList @('--check', "`"$report`"") -PassThru
+          $null = $p.Handle
+          if (-not $p.WaitForExit(90000)) { taskkill /F /T /PID $p.Id | Out-Null; Write-Host "::error::The exe hung."; exit 1 }
+          if ($p.ExitCode -ne 0 -or -not (Test-Path $report) -or (Get-Content $report -Raw).Trim() -ne 'OK') {
+            Write-Host "::error::Self-test failed (exit code $($p.ExitCode))."; exit 1
+          }
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: FhReport_to_Foothold
+          path: dist/FhReport_to_Foothold.exe
+          if-no-files-found: error
+          retention-days: 5
