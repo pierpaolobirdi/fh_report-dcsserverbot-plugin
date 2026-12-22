@@ -23,6 +23,9 @@ Everything is optional and easy to type:
 > - **Once released:** move to the Foothold plugin, following
 >   [its documentation](https://github.com/Special-K-s-Flightsim-Bots/DCSServerBot/tree/development/plugins/foothold).
 >   The commands change from `/fh_report` to `/foothold` and the configuration file is `foothold.yaml`.
+> - **Migration assistant:** with DCSServerBot stopped and the Foothold plugin present, run
+>   `migrate_to_foothold.cmd`. It converts your configuration, keeps your Discord message and updates
+>   `main.yaml`, saving a copy of what it changes. It does not switch the bot to another branch.
 
 Automatically posts and keeps updated a Discord embed with the current Foothold campaign status — front line progress, zone control, and pilot leaderboard — reading directly from the Foothold save files. No database required.
 
