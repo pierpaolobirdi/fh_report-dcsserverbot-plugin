@@ -13,6 +13,17 @@ Everything is optional and easy to type:
 
 # Fh_Report — DCSServerBot Plugin
 
+> [!IMPORTANT]
+> **Fh_Report is moving into DCSServerBot.** It has been merged, as the **Foothold** plugin, into
+> [DCSServerBot](https://github.com/Special-K-s-Flightsim-Bots/DCSServerBot), which is now the source
+> of new features and fixes. This repository is no longer developed.
+>
+> - **Not released yet:** today the Foothold plugin is only in the `development` branch of DCSServerBot.
+>   Until a DCSServerBot release includes it, you can keep using this plugin.
+> - **Once released:** move to the Foothold plugin, following
+>   [its documentation](https://github.com/Special-K-s-Flightsim-Bots/DCSServerBot/tree/development/plugins/foothold).
+>   The commands change from `/fh_report` to `/foothold` and the configuration file is `foothold.yaml`.
+
 Automatically posts and keeps updated a Discord embed with the current Foothold campaign status — front line progress, zone control, and pilot leaderboard — reading directly from the Foothold save files. No database required.
 
 Works on standalone single-node setups and on multi-node cluster setups (Master + Agent nodes) without any additional configuration.
