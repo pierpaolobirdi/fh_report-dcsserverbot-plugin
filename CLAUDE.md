@@ -76,3 +76,8 @@ and at how another plugin of the bot solves the same thing, and use that place i
 - Changes of others arrive daily: fetch `development` before starting and again before pushing.
 - Test against the real core (its `requirements.txt` in a venv, a temporary PostgreSQL), not only with the stubs
   of `tests/foothold_report_stubs`, and on the owner's bot when something runs at startup.
+- `_init_db()` reaches the plugin's version by adding 1 to the minor number, so a stored version with a lower major
+  (`0.1` against `1.0`) never ends and the bot hangs at startup. Never raise the major of `__version__`. Special K
+  does not want the core changed for this: not every version has an update file, so it cannot skip numbers.
+- Test installs and updates against an empty database AND one that holds each version the plugin has ever had
+  (`git log -- plugins/<name>/version.py`).
