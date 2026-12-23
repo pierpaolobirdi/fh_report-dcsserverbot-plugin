@@ -81,3 +81,9 @@ and at how another plugin of the bot solves the same thing, and use that place i
   does not want the core changed for this: not every version has an update file, so it cannot skip numbers.
 - Test installs and updates against an empty database AND one that holds each version the plugin has ever had
   (`git log -- plugins/<name>/version.py`).
+- The console's config page (`services/webservice/configgen.py`, `scopes.py`, `settings_scope.html`,
+  `_scope_fields.html`) is ONE default editor for every plugin, service and extension yaml. Special K welcomes
+  improvements to it, but they must not break the others: make them opt-in from the schema, and prove it by
+  rendering the page of every other yaml with the old and the new code and comparing the HTML. A page of its own
+  is possible with a `webui.py` in the plugin; in `foothold` that is already Leka's config manager.
+- Tell Special K to review changes of shared code, and test them quickly before opening the pull request.
